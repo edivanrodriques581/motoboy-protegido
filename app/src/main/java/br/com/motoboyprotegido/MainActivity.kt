@@ -1,3 +1,4 @@
+
 package br.com.motoboyprotegido
 
 import android.app.Activity
@@ -38,7 +39,9 @@ class MainActivity : Activity() {
         logView = TextView(this).apply {
             text = "Nenhum registro nesta sessão."
             textSize = 15f
-fun addRecord(label: String) {
+        }
+
+        fun addRecord(label: String) {
             entries.add(0, "• $label")
             logView.text = entries.joinToString("\n\n")
         }
