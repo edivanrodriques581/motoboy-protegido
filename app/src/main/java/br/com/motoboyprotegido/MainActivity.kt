@@ -38,3 +38,27 @@ class MainActivity : Activity() {
         logView = TextView(this).apply {
             text = "Nenhum registro nesta sessão."
             textSize = 15f
+fun addRecord(label: String) {
+            entries.add(0, "• $label")
+            logView.text = entries.joinToString("\n\n")
+        }
+
+        listOf(
+            "Oferta recusada",
+            "Oferta com local de risco",
+            "Problema no GPS",
+            "Outro problema"
+        ).forEach { label ->
+            val button = Button(this).apply {
+                text = label
+                setOnClickListener { addRecord(label) }
+            }
+            content.addView(button, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
+
+        content.addView(logView)
+        val scroll = ScrollView(this)
+        scroll.addView(content)
+        setContentView(scroll)
+    }
+}
